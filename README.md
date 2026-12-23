@@ -24,15 +24,14 @@ in two tabs of the same browser. In demo mode, orders are stored only in that br
 5. **Firestore → Rules**: paste the contents of `firestore.rules` and click **Publish**.
 6. **Project settings (gear icon) → Your apps → Web (</>)**: register an app and copy the config values.
 
-### 2. Vercel (hosts the website)
-1. Put this `app` folder in a GitHub repository.
-2. On https://vercel.com, click **Add New → Project** and import the repo. The framework (Vite) is detected automatically.
-3. Before you deploy, open **Environment Variables** and add the six values from `.env.example`
-   (`VITE_FIREBASE_API_KEY` and the others) with the values from step 1.6. Then deploy.
-4. Open `https://your-project.vercel.app/admin`, sign in, go to **Menu → Load the Malibu menu**.
-5. Go to the **QR code** tab and check that the link is your Vercel address. Then download or print the QR code.
-
-(Netlify works the same way: the `public/_redirects` file is already included.)
+### 2. Firebase Hosting (hosts the website)
+1. Put the six values from step 1.6 in a `.env` file (copy `.env.example`). It is git-ignored.
+2. Install the Firebase CLI and sign in with the account that owns the project:
+   `npm i -g firebase-tools` then `firebase login`.
+3. Build and deploy: `npm run build` then `firebase deploy --only hosting,firestore:rules`.
+   The site is live at `https://malibu-cafe.web.app` (and `/admin` for the admin).
+4. Open `https://malibu-cafe.web.app/admin`, sign in, go to **Menu → Load the Malibu menu** (first time only).
+5. Go to the **QR code** tab and check that the link is `https://malibu-cafe.web.app/`. Then download or print the QR code.
 
 ## Day-to-day use at the counter
 - Keep `/admin` open on the counter tablet, phone or laptop. You stay signed in.
@@ -40,6 +39,7 @@ in two tabs of the same browser. In demo mode, orders are stored only in that br
 - A new order shows a pop-up and a chime. The chime repeats every 20 seconds until someone taps **Accept**.
 - Order flow: **New → Preparing → Ready → Complete**. The customer's phone shows each status live.
 - **Menu tab**: change prices, mark items **Sold out**, and add or delete items. Changes go live instantly.
+- **Sales tab**: daily totals, best sellers, busiest hours, CSV export.
 
 Notes: VAT (5%) is rounded to the nearest taka. Customers pay at the counter, so check the total
 on the order card before taking payment.
