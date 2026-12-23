@@ -2,9 +2,17 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // >>> Put the email of your admin account here (the one you create in Firebase Authentication).
+    // Admins are listed in the "admins" collection: one document per admin, whose ID is
+    // the admin's User UID (Firebase > Authentication > Users). Add/remove admins there,
+    // in the Firebase console - no code change needed, and no emails in this file.
     function isAdmin() {
-      return request.auth != null && request.auth.token.email in ['YOUR_ADMIN_EMAIL@example.com'];
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // The admin list itself can only be changed from the Firebase console.
+    match /admins/{uid} {
+      allow read, write: if false;
     }
 
     // Anyone can read the menu; only the admin can change it.

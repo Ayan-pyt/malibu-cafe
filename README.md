@@ -19,15 +19,16 @@ in two tabs of the same browser. In demo mode, orders are stored only in that br
 3. **Build → Authentication → Get started → Email/Password → Enable**.
    Then **Users → Add user** with the admin email and a strong password.
    Then **Settings → User actions**: untick **Enable create (sign-up)**, so nobody else can make an account.
-4. **Firestore → Rules**: paste the contents of `firestore.rules`, replace `YOUR_ADMIN_EMAIL@example.com`
-   with the admin email, and click **Publish**.
-5. **Project settings (gear icon) → Your apps → Web (</>)**: register an app and copy the config values.
+4. **Firestore → Data → Start collection** `admins`. Add one document per admin: the **Document ID**
+   is the admin's **User UID** (copy it from Authentication → Users). Add any field, e.g. `email`.
+5. **Firestore → Rules**: paste the contents of `firestore.rules` and click **Publish**.
+6. **Project settings (gear icon) → Your apps → Web (</>)**: register an app and copy the config values.
 
 ### 2. Vercel (hosts the website)
 1. Put this `app` folder in a GitHub repository.
 2. On https://vercel.com, click **Add New → Project** and import the repo. The framework (Vite) is detected automatically.
 3. Before you deploy, open **Environment Variables** and add the six values from `.env.example`
-   (`VITE_FIREBASE_API_KEY` and the others) with the values from step 1.5. Then deploy.
+   (`VITE_FIREBASE_API_KEY` and the others) with the values from step 1.6. Then deploy.
 4. Open `https://your-project.vercel.app/admin`, sign in, go to **Menu → Load the Malibu menu**.
 5. Go to the **QR code** tab and check that the link is your Vercel address. Then download or print the QR code.
 
