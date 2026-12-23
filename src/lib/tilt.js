@@ -9,7 +9,7 @@ import { useEffect } from 'react';
 export function useTilt(ref, { x = 14, y = 10, alwaysSway = false } = {}) {
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!el) return;
     const clamp = (v) => Math.max(-1, Math.min(1, v));
     const coarse = window.matchMedia('(pointer: coarse)').matches; // phones & tablets
 

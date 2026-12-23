@@ -42,7 +42,7 @@ export default function MenuPage() {
   // Menu cards slide in as they scroll into view.
   useEffect(() => {
     const cards = document.querySelectorAll('.item-card:not([data-in])');
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!('IntersectionObserver' in window)) {
       cards.forEach((c) => { c.dataset.in = ''; });
       return undefined;
     }

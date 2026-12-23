@@ -55,7 +55,7 @@ export default function Hero({ onStart }) {
   // Scroll progress through the hero (0 → 1) drives the sunset & parallax.
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!el) return undefined;
     let raf = 0;
     let last = '';
     const update = () => {
